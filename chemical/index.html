@@ -379,11 +379,6 @@
             const secretTextEl = document.getElementById('secretText');
 
             // 包含零宽字符的字符串
-            // Fe‌‍‍‍‌‍‌‌‌‍‍‌‌‍‌‍‌‍‍‌‌‌‌‍‌‍‍‌‌‌‍‍‌‍‍‌‍‌‌‌‌‍‍‌‌‍‌‍‌‍‍‍‌‌‍‌Spinach
-            const secretString = "Fe\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u20......Spinach"; 
-            // 注意：由于零宽字符不可见，这里使用简化的逻辑生成，实际使用时请确保字符串完全匹配用户提供的特定零宽字符序列。
-            // 为了精确匹配用户提供的字符串，我们直接使用字面量（虽然看起来一样，但内部编码不同）
-            // 下面这个字符串是用户提供的原始字符串的精确复制
             const exactSecret = "Fe‌‍‍‍‌‍‌‌‌‍‍‌‌‍‌‍‌‍‍‌‌‌‌‍‌‍‍‌‌‌‍‍‌‍‍‌‍‌‌‌‌‍‍‌‌‍‌‍‌‍‍‍‌‌‍‌Spinach";
 
             safetyBtn.addEventListener('click', () => {
