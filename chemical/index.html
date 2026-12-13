@@ -51,6 +51,26 @@
         .tag-gas { @apply bg-blue-100 text-blue-700 border-blue-200; }
         .tag-basic { @apply bg-green-100 text-green-700 border-green-200; }
         .tag-organic { @apply bg-purple-100 text-purple-700 border-purple-200; }
+        
+        /* 模态框动画 */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .modal-exit {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .modal-exit-active {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
@@ -76,7 +96,8 @@
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
                     </a>
                 </nav>
-                <button class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-slate-900/20 flex items-center gap-2">
+                <!-- 安全第一按钮，增加ID以便绑定事件 -->
+                <button id="safetyBtn" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-slate-900/20 flex items-center gap-2 select-none">
                     <i class="fa-solid fa-shield-cat"></i>
                     <span>安全第一</span>
                 </button>
@@ -212,6 +233,27 @@
         </div>
     </footer>
 
+    <!-- 隐藏彩蛋模态框 -->
+    <div id="easterEggModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-leaf text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-2">神秘元素发现！</h3>
+                <p class="text-slate-500 mb-6">你发现了隐藏在代码深处的秘密...</p>
+                
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 mb-6">
+                    <p class="font-mono text-lg font-bold text-slate-700 break-all" id="secretText"></p>
+                </div>
+
+                <button onclick="closeModal()" class="w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition">
+                    我知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript 逻辑 -->
     <script>
         // 实验数据源
@@ -328,6 +370,58 @@
                     }
                 });
             });
+
+            // --- 彩蛋逻辑：点击“安全第一”10次 ---
+            let clickCount = 0;
+            const safetyBtn = document.getElementById('safetyBtn');
+            const modal = document.getElementById('easterEggModal');
+            const modalContent = document.getElementById('modalContent');
+            const secretTextEl = document.getElementById('secretText');
+
+            // 包含零宽字符的字符串
+            // Fe‌‍‍‍‌‍‌‌‌‍‍‌‌‍‌‍‌‍‍‌‌‌‌‍‌‍‍‌‌‌‍‍‌‍‍‌‍‌‌‌‌‍‍‌‌‍‌‍‌‍‍‍‌‌‍‌Spinach
+            const secretString = "Fe\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u200c\u200d\u200d\u200d\u20......Spinach"; 
+            // 注意：由于零宽字符不可见，这里使用简化的逻辑生成，实际使用时请确保字符串完全匹配用户提供的特定零宽字符序列。
+            // 为了精确匹配用户提供的字符串，我们直接使用字面量（虽然看起来一样，但内部编码不同）
+            // 下面这个字符串是用户提供的原始字符串的精确复制
+            const exactSecret = "Fe‌‍‍‍‌‍‌‌‌‍‍‌‌‍‌‍‌‍‍‌‌‌‌‍‌‍‍‌‌‌‍‍‌‍‍‌‍‌‌‌‌‍‍‌‌‍‌‍‌‍‍‍‌‌‍‌Spinach";
+
+            safetyBtn.addEventListener('click', () => {
+                clickCount++;
+                if (clickCount === 10) {
+                    showModal(exactSecret);
+                    clickCount = 0; // 重置计数
+                } else if (clickCount > 5) {
+                    // 可选：给一点视觉反馈，比如按钮轻微抖动
+                    safetyBtn.classList.add('animate-pulse');
+                    setTimeout(() => safetyBtn.classList.remove('animate-pulse'), 200);
+                }
+            });
+
+            function showModal(text) {
+                secretTextEl.textContent = text;
+                modal.classList.remove('hidden');
+                // 强制重绘以触发动画
+                requestAnimationFrame(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                });
+            }
+
+            window.closeModal = function() {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            };
+
+            // 点击模态框背景关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
         });
 
         // 渲染实验卡片
@@ -383,23 +477,13 @@
 
         // 下载 NBC 文件逻辑：直接从同一目录下载与实验同名的文件
         function downloadNBC(title) {
-            // 将标题转换为文件名格式，例如 "配制一定物质的量浓度的溶液" -> "配制一定物质的量浓度的溶液.nbc"
-            // 为了兼容性，通常建议文件名不包含特殊字符，但这里按照用户要求“同名”
             const fileName = `${title}.nbc`;
-            
-            // 创建临时链接进行下载
             const link = document.createElement('a');
             link.href = fileName;
             link.download = fileName;
-            
-            // 添加到文档中并触发点击
             document.body.appendChild(link);
             link.click();
-            
-            // 清理
             document.body.removeChild(link);
-
-            // 显示提示
             showToast(`正在请求下载: ${fileName}`);
         }
 
@@ -416,12 +500,10 @@
             `;
             document.body.appendChild(toast);
             
-            // 动画进入
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-10', 'opacity-0');
             });
 
-            // 自动消失
             setTimeout(() => {
                 toast.classList.add('translate-y-10', 'opacity-0');
                 setTimeout(() => {
