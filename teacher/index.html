@@ -1,1 +1,7 @@
 <div style="display: flex;justify-content: center;align-items: center;">Backward, go backward, turn back to the antemundane realm, go back to the -</div>
+<script>
+history.pushState({}, '', location.href);
+window.addEventListener('popstate', () => {
+  location.replace('https://s.nobook.com/index.html?id=427916');
+});
+</script>
